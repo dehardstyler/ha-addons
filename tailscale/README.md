@@ -1,72 +1,17 @@
-# Home Assistant Community App: Tailscale
+# Tailscale Add-on (Auto-updating)
 
-[![Release][release-shield]][release] ![Project Stage][project-stage-shield] ![Project Maintenance][maintenance-shield]
+A copy of the official Tailscale Home Assistant add-on with a GitHub Actions workflow 
+that automatically updates the Tailscale client version daily.
 
-[![Discord][discord-shield]][discord] [![Community Forum][forum-shield]][forum]
+## Installation
 
-[![Sponsor Frenck via GitHub Sponsors][github-sponsors-shield]][github-sponsors]
+Add this repository in Home Assistant:
+1. Settings → Add-ons → Add-on Store
+2. ⋮ menu → Repositories
+3. Add: `https://github.com/YOUR_USERNAME/ha-addons`
 
-[![Support Frenck on Patreon][patreon-shield]][patreon]
+## How it works
 
-Zero config VPN for building secure networks.
-
-## About
-
-Tailscale is a zero config VPN, which installs on any device in minutes,
-including your Home Assistant instance.
-
-Create a secure network between your servers, computers, and cloud instances.
-Even when separated by firewalls or subnets, Tailscale just works. Tailscale
-manages firewall rules for you, and works from anywhere you are.
-
-{% if channel == "edge" %}
-## WARNING! THIS IS AN EDGE VERSION!
-
-This Home Assistant Apps repository contains edge builds of apps.
-Edge builds apps are based upon the latest development version.
-
-- They may not work at all.
-- They might stop working at any time.
-- They could have a negative impact on your system.
-
-This repository was created for:
-
-- Anybody willing to test.
-- Anybody interested in trying out upcoming apps or app features.
-- Developers.
-
-If you are more interested in stable releases of our apps:
-
-<https://github.com/hassio-addons/repository>
-
-{% endif %}
-{% if channel == "beta" %}
-## WARNING! THIS IS A BETA VERSION!
-
-This Home Assistant Apps repository contains beta releases of apps.
-
-- They might stop working at any time.
-- They could have a negative impact on your system.
-
-This repository was created for:
-
-- Anybody willing to test.
-- Anybody interested in trying out upcoming apps or app features.
-
-If you are more interested in stable releases of our apps:
-
-<https://github.com/hassio-addons/repository>
-
-{% endif %}
-[discord-shield]: https://img.shields.io/discord/478094546522079232.svg
-[discord]: https://discord.me/hassioaddons
-[forum-shield]: https://img.shields.io/badge/community-forum-brightgreen.svg
-[forum]: https://community.home-assistant.io/?u=frenck
-[github-sponsors-shield]: https://frenck.dev/wp-content/uploads/2019/12/github_sponsor.png
-[github-sponsors]: https://github.com/sponsors/frenck
-[maintenance-shield]: https://img.shields.io/maintenance/yes/2026.svg
-[patreon-shield]: https://frenck.dev/wp-content/uploads/2019/12/patreon.png
-[patreon]: https://www.patreon.com/frenck
-[project-stage-shield]: https://img.shields.io/badge/project%20stage-experimental-yellow.svg
-[release-shield]: https://img.shields.io/badge/version-{{ version }}-blue.svg
-[release]: {{ repo }}/tree/{{ version }}
+A GitHub Actions workflow runs daily, checks for new Tailscale releases, and automatically
+updates the Dockerfile and bumps the add-on version. Home Assistant will then show a normal
+update notification.
